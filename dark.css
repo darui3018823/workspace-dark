@@ -1,0 +1,44 @@
+#wsd-filters {
+  position: absolute;
+  pointer-events: none;
+}
+
+@media screen {
+  html.wsd-on {
+    /* The browser's own white backdrop is not filtered, so paint one that is. */
+    background-color: #fff;
+    /* The window's own scrollbar sits outside the sheet below. */
+    scrollbar-color: #5f6368 #1a1a1a;
+  }
+
+  html.wsd-on > body {
+    scrollbar-color: auto;
+  }
+
+  /* A see-through sheet that recolors everything beneath it. Do not move this
+     to `filter` on <html>: with an SVG filter there, Chromium leaves areas that
+     update after load unpainted. On <body> it would break fixed positioning. */
+  html.wsd-on::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    backdrop-filter: url(#wsd-page);
+  }
+
+  /* Flip pictures once more so they come out in their original colors. */
+  html.wsd-on img:not(.docs-icon-img),
+  html.wsd-on video,
+  html.wsd-on.wsd-keep-slides #pages > svg,
+  html.wsd-on.wsd-keep-slides .punch-filmstrip-thumbnail svg,
+  html.wsd-on:not(.wsd-keep-slides) #pages image,
+  html.wsd-on:not(.wsd-keep-slides) .punch-filmstrip-thumbnail image {
+    filter: url(#wsd-image);
+  }
+
+  /* Already restored through an ancestor. */
+  html.wsd-on.wsd-keep-slides #pages :is(img, video) {
+    filter: none;
+  }
+}

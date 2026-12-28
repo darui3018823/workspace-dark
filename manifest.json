@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Workspace Dark",
+  "version": "0.1.0",
+  "description": "Google スプレッドシート・ドキュメント・スライド・フォームを、色味と画像を保ったままダークにします",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html" },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "background": { "service_worker": "background.js" },
+  "commands": {
+    "toggle-dark": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "ダーク表示のオン・オフ"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://docs.google.com/*"],
+      "css": ["dark.css"],
+      "js": ["settings.js", "content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://docs.google.com/*"],
+      "js": ["canvas-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Workspace Dark</title>
+    <style>
+      :root { color-scheme: light dark; font: 14px/1.5 system-ui, sans-serif; }
+      body { width: 230px; margin: 14px; }
+      fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+      legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+      label { display: flex; gap: 8px; align-items: center; padding: 2px 0; }
+      input { margin: 0; }
+      p { margin: 0; font-size: 12px; opacity: 0.7; }
+    </style>
+  </head>
+  <body>
+    <form>
+      <fieldset>
+        <legend>ダーク表示</legend>
+        <label><input type="radio" name="mode" value="on" />オン</label>
+        <label><input type="radio" name="mode" value="off" />オフ</label>
+        <label><input type="radio" name="mode" value="system" />システムに合わせる</label>
+      </fieldset>
+      <fieldset>
+        <legend>対象</legend>
+        <label><input type="checkbox" data-app="spreadsheets" />スプレッドシート</label>
+        <label><input type="checkbox" data-app="document" />ドキュメント</label>
+        <label><input type="checkbox" data-app="presentation" />スライド</label>
+        <label><input type="checkbox" data-app="forms" />フォーム</label>
+        <label><input type="checkbox" data-app="drawings" />図形描画</label>
+      </fieldset>
+      <fieldset>
+        <legend>スライド</legend>
+        <label><input type="checkbox" name="keepSlides" />スライドの中身は元の色で表示</label>
+      </fieldset>
+    </form>
+    <p>切り替え直後にセル内の画像の色が変なときは、ページを再読み込みしてください。</p>
+    <script src="settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
