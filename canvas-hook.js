@@ -2,6 +2,15 @@
 // canvas as text, where CSS cannot reach them, so flip each one as it is drawn;
 // the page-wide filter then flips it back to its original colors.
 (() => {
+  // Opaque canvases get subpixel (ClearType) text, whose red and blue edges keep
+  // their hue through the page filter and tint the text pink. A canvas with alpha
+  // gets grayscale text. This is fixed at creation, so do it even while dark is off.
+  const getContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, options, ...rest) {
+    if (type === '2d' && options?.alpha === false) options = { ...options, alpha: true };
+    return getContext.call(this, type, options, ...rest);
+  };
+
   const proto = CanvasRenderingContext2D.prototype;
   const drawImage = proto.drawImage;
   const MIN_SIZE = 24; // CSS px; smaller images are UI icons that should follow the theme
